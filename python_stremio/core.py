@@ -220,7 +220,7 @@ class StremioApplication:
         cache_headers = [f"{v}={handler_result[k]}" for k, v in self.cache_headers.items() if k in handler_result]
         final_headers = {"Cache-Control": f"{', '.join(cache_headers)}, public"} if cache_headers else None
 
-        return build_json_response(data=handler_result, headers=final_headers)
+        return build_json_response(payload=handler_result, headers=final_headers)
 
     def run(self) -> None:
         declared_resources = self.app_manifest.get("resources", [])
